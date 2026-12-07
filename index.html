@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParcelTrail USA | Parcel Tracking Updates in the USA</title>
+<meta name="description" content="Submit your tracking number and delivery partner and get parcel updates from ParcelTrail USA. Works with USPS, UPS, FedEx, DHL and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f7f9fc;--blue:#1f4fff;--sky:#e3ebff;--line:#cfd8ea;--ok:#0f8a5f;--err:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Serif 4',Georgia,serif;color:var(--ink);background:var(--paper);line-height:1.6}
+h1,h2,h3,button,label,.brand{font-family:'Archivo',Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;border-bottom:1px solid var(--line);background:#fff}
+.brand{font-weight:800;font-size:1.3rem}.brand span{color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;padding:12px 22px;border-radius:6px;font-weight:600;font-size:1rem;cursor:pointer}
+.btn:hover{background:#1640d6}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.hero{padding:9vh 6vw 7vh;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;max-width:1150px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:0 0 18px;font-weight:800}
+.hero p{font-size:1.15rem;max-width:52ch;margin:0 0 26px}
+.route{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px}
+.route h3{margin:0 0 18px}
+.stop{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:22px}
+.stop:last-child{padding-bottom:0}
+.stop:not(:last-child)::before{content:"";position:absolute;left:8px;top:20px;bottom:0;width:2px;background:var(--line)}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--line);flex:none;margin-top:3px}
+.stop.done .dot{background:var(--ok)}.stop.now .dot{background:var(--blue);box-shadow:0 0 0 5px var(--sky)}
+.stop b{font-family:'Archivo',sans-serif;display:block}.stop small{color:#56637f}
+.carriers{max-width:1150px;margin:0 auto;padding:10px 6vw 60px}
+.carriers h2{font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-family:'Archivo',sans-serif;font-weight:600}
+footer{padding:24px 6vw;border-top:1px solid var(--line);font-size:.9rem;color:#56637f;background:#fff}
+/* popup */
+.overlay{position:fixed;inset:0;background:rgba(20,33,61,.62);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:460px;max-height:94vh;overflow:auto;padding:28px;position:relative;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal{animation:none}}
+.modal h2{margin:0 0 4px;font-size:1.5rem}
+.modal p.sub{margin:0 0 18px;color:#56637f}
+.x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:#56637f}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.modal .btn{width:100%;margin-top:20px}
+.msg{color:var(--err);font-size:.9rem;min-height:1.2em;margin-top:10px}
+.success{text-align:center;padding:20px 0}
+.tick{width:60px;height:60px;border-radius:50%;background:var(--ok);color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.hp{position:absolute;left:-9999px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:.9rem;line-height:1.45}
+.consent input{width:auto;margin-top:3px;flex:none}
+.consent label{margin:0;font-weight:400;font-family:'Source Serif 4',Georgia,serif}
+.consent a,footer a{color:var(--blue)}
+.fine{font-size:.82rem;color:#56637f;margin:12px 0 0}
+.how{max-width:1150px;margin:0 auto;padding:10px 6vw 40px}
+.how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0;margin:0;list-style:none;counter-reset:s}
+.how li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;counter-increment:s}
+.how li::before{content:counter(s);display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-weight:600;margin-bottom:8px}
+.how li b{display:block;font-family:'Archivo',sans-serif}
+.note{font-size:.9rem;color:#56637f;max-width:80ch;margin:14px 0 0}
+nav.nav{display:flex;gap:20px;align-items:center}nav.nav a{color:var(--ink);text-decoration:none;font-family:'Archivo',sans-serif;font-weight:600}nav.nav a:hover{color:var(--blue)}
+footer .links{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}footer .links a{color:var(--ink);font-weight:600;text-decoration:none;font-family:'Archivo',sans-serif}
+footer p{margin:6px 0;max-width:90ch}
+.todo{background:#fff3a6;padding:0 4px;border-radius:3px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.how ol{grid-template-columns:1fr}nav.nav a.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Parcel<span>Trail</span> USA</div>
+  <nav class="nav" aria-label="Main"><a class="hide" href="about.html">About</a><a class="hide" href="contact.html">Contact</a><button class="btn" id="openBtn">Get parcel updates</button></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Send us your tracking number and we will keep you updated.</h1>
+      <p>Tell us your delivery partner and tracking number once. We contact you with updates about your parcel anywhere in the United States.</p>
+      <button class="btn" id="openBtn2">Get parcel updates</button>
+    </div>
+    <div class="route" aria-label="Example parcel journey">
+      <h3>Sample journey</h3><p class="fine" style="margin:-8px 0 16px">Illustration only. Not a real parcel.</p>
+      <div class="stop done"><span class="dot"></span><div><b>Label created</b><small>Los Angeles, CA</small></div></div>
+      <div class="stop done"><span class="dot"></span><div><b>Departed sorting facility</b><small>Phoenix, AZ</small></div></div>
+      <div class="stop now"><span class="dot"></span><div><b>In transit</b><small>Dallas, TX</small></div></div>
+      <div class="stop"><span class="dot"></span><div><b>Out for delivery</b><small>Pending</small></div></div>
+    </div>
+  </section>
+  <section class="how" aria-labelledby="howT">
+    <h2 id="howT">How it works</h2>
+    <ol>
+      <li><b>Enter your details</b>Name, email, phone, delivery partner and tracking number.</li>
+      <li><b>Submit the form</b>Your request reaches our team straight away.</li>
+      <li><b>Get updates</b>We contact you with updates about your parcel.</li>
+    </ol>
+  </section>
+  <section class="carriers">
+    <h2>Delivery partners we support</h2>
+    <div class="chips"><span>USPS</span><span>UPS</span><span>FedEx</span><span>DHL Express</span><span>Amazon Logistics</span><span>OnTrac</span><span>LaserShip</span><span>Veho</span><span>UniUni</span><span>Lone Star Overnight (LSO)</span><span>GLS US</span><span>Spee-Dee Delivery</span><span>AxleHire</span><span>Better Trucks</span><span>TForce Freight</span><span>Estes Express</span><span>XPO Logistics</span><span>Old Dominion Freight Line</span><span>Saia</span><span>R+L Carriers</span></div>
+    <p class="note">ParcelTrail USA is an independent service. We are not affiliated with, endorsed by, or sponsored by any delivery partner listed here. Carrier names are trademarks of their owners and are shown only so you can pick yours.</p>
+  </section>
+</main>
+<footer>
+  <div class="links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div>
+  <p>© <span id="yr"></span> <span data-site="legalName"></span>. All rights reserved.</p>
+  <p><span data-site="address"></span> · <a data-site="email" style="font-weight:400"></a> · <a data-site="phone" style="font-weight:400"></a></p>
+  <p>ParcelTrail USA is an independent service and is not affiliated with USPS, UPS, FedEx, DHL, Amazon or any other carrier.</p>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button class="x" id="closeBtn" aria-label="Close">&times;</button>
+    <div id="formView">
+      <h2 id="mTitle">Track your parcel</h2>
+      <p class="sub">Fill in your details and we’ll send you updates.</p>
+      <form id="trackForm" novalidate>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off">
+        <label for="name">Full name</label>
+        <input id="name" name="Name" type="text" autocomplete="name" required>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="phone">Phone number</label>
+        <input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" required>
+        <label for="carrier">Delivery partner</label>
+        <select id="carrier" name="Delivery Partner" required>
+          <option value="">Choose a delivery partner</option>
+          <option>USPS</option><option>UPS</option><option>FedEx</option><option>DHL Express</option><option>Amazon Logistics</option><option>OnTrac</option><option>LaserShip</option><option>Veho</option><option>UniUni</option><option>Lone Star Overnight (LSO)</option><option>GLS US</option><option>Spee-Dee Delivery</option><option>AxleHire</option><option>Better Trucks</option><option>TForce Freight</option><option>Estes Express</option><option>XPO Logistics</option><option>Old Dominion Freight Line</option><option>Saia</option><option>R+L Carriers</option><option>Other</option>
+        </select>
+        <label for="tracking">Tracking number</label>
+        <input id="tracking" name="Tracking Number" type="text" required>
+        <div class="consent"><input id="consent" name="consent" type="checkbox" required><label for="consent">I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and I agree to be contacted about my parcel by email, phone or text.</label></div>
+        <p class="fine">We use these details only to send you parcel updates. We do not sell your information.</p>
+        <div class="msg" id="msg" role="alert"></div>
+        <button class="btn" type="submit" id="sendBtn">Submit details</button>
+      </form>
+    </div>
+    <div class="success" id="doneView" hidden>
+      <div class="tick">✓</div>
+      <h2>Your details have been submitted</h2>
+      <p>You will get an update soon.</p>
+      <button class="btn" id="doneBtn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== OWNER SETTINGS: Telegram bot ===== */
+var BOT_TOKEN = "9056631577:AAEzaqML73n3Ya_GduVWE9cDZPRIviY830I";   /* from @BotFather */
+var CHAT_ID   = "1077184521";     /* your Telegram chat id */
+/* ======================================== */
+var overlay=document.getElementById('overlay'),form=document.getElementById('trackForm'),
+    formView=document.getElementById('formView'),doneView=document.getElementById('doneView'),
+    msg=document.getElementById('msg'),sendBtn=document.getElementById('sendBtn');
+
+function openModal(){overlay.classList.add('open');document.getElementById('name').focus()}
+function closeModal(){overlay.classList.remove('open')}
+['openBtn','openBtn2'].forEach(function(id){document.getElementById(id).onclick=openModal});
+document.getElementById('closeBtn').onclick=closeModal;
+document.getElementById('doneBtn').onclick=closeModal;
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+setTimeout(openModal,3000); /* popup appears on landing */
+
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+form.addEventListener('submit',function(e){
+  e.preventDefault(); msg.textContent='';
+  var d=new FormData(form);
+  if(d.get('_honey')){formView.hidden=true;doneView.hidden=false;return}
+  if(!d.get('Name').trim()||!d.get('Phone').trim()||!d.get('Tracking Number').trim()||!d.get('Delivery Partner')){msg.textContent='Please fill in every field.';return}
+  if(!/^\S+@\S+\.\S+$/.test(d.get('email'))){msg.textContent='Enter a valid email address.';return}
+  if(d.get('Phone').replace(/\D/g,'').length<10){msg.textContent='Enter a valid 10-digit phone number.';return}
+  if(!document.getElementById('consent').checked){msg.textContent='Please accept the Terms and Privacy Policy to continue.';return}
+  if(BOT_TOKEN.indexOf('PASTE_')===0||CHAT_ID.indexOf('PASTE_')===0){msg.textContent='Telegram bot is not set up yet. Edit BOT_TOKEN and CHAT_ID in the file.';return}
+  sendBtn.disabled=true;sendBtn.textContent='Submitting…';
+  var text='<b>New parcel tracking request</b>\n\n'+
+    '<b>Name:</b> '+esc(d.get('Name').trim())+'\n'+
+    '<b>Email:</b> '+esc(d.get('email').trim())+'\n'+
+    '<b>Phone:</b> '+esc(d.get('Phone').trim())+'\n'+
+    '<b>Delivery partner:</b> '+esc(d.get('Delivery Partner'))+'\n'+
+    '<b>Tracking number:</b> '+esc(d.get('Tracking Number').trim());
+  fetch('https://api.telegram.org/bot'+BOT_TOKEN+'/sendMessage',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:CHAT_ID,text:text,parse_mode:'HTML'})
+  }).then(function(r){return r.json()})
+   .then(function(j){
+     if(!j.ok)throw new Error(j.description||'Send failed');
+     formView.hidden=true;doneView.hidden=false;form.reset();
+   })
+   .catch(function(err){msg.textContent='Could not submit: '+((err&&err.message)||'please try again.')})
+   .finally(function(){sendBtn.disabled=false;sendBtn.textContent='Submit details'});
+});
+</script>
+<script src="site-config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
